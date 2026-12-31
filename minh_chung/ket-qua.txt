@@ -1,0 +1,36 @@
+[HTTP] GET /api/v1/orders -> 401
+127.0.0.1 - - [31/Dec/2026 14:19:05] "GET /api/v1/orders HTTP/1.1" 401 -
+GET /api/v1/orders (401, {'error': 'Invalid or missing Bearer token'})
+[HTTP] POST /api/v1/orders -> 201
+127.0.0.1 - - [31/Dec/2026 14:19:05] "POST /api/v1/orders HTTP/1.1" 201 -
+POST /api/v1/orders (201, {'_links': {'cancel': {'href': '/api/v1/orders/101/cancel', 'method': 'POST'}, 'collection': {'href': '/api/v1/orders', 'method': 'GET'}, 'delete': {'href': '/api/v1/orders/101', 'method': 'DELETE'}, 'pay': {'href': '/api/v1/orders/101/pay', 'method': 'POST'}, 'self': {'href': '/api/v1/orders/101', 'method': 'GET'}, 'update': {'href': '/api/v1/orders/101', 'method': 'PUT'}}, 'id': 101, 'item': 'Book', 'quantity': 2, 'state': 'NEW'})
+[HTTP] GET /api/v1/orders/101 -> 200
+127.0.0.1 - - [31/Dec/2026 14:19:05] "GET /api/v1/orders/101 HTTP/1.1" 200 -
+GET /api/v1/orders/101 (200, {'_links': {'cancel': {'href': '/api/v1/orders/101/cancel', 'method': 'POST'}, 'collection': {'href': '/api/v1/orders', 'method': 'GET'}, 'delete': {'href': '/api/v1/orders/101', 'method': 'DELETE'}, 'pay': {'href': '/api/v1/orders/101/pay', 'method': 'POST'}, 'self': {'href': '/api/v1/orders/101', 'method': 'GET'}, 'update': {'href': '/api/v1/orders/101', 'method': 'PUT'}}, 'id': 101, 'item': 'Book', 'quantity': 2, 'state': 'NEW'})
+[HTTP] PUT /api/v1/orders/101 -> 200
+127.0.0.1 - - [31/Dec/2026 14:19:05] "PUT /api/v1/orders/101 HTTP/1.1" 200 -
+PUT /api/v1/orders/101 (200, {'_links': {'cancel': {'href': '/api/v1/orders/101/cancel', 'method': 'POST'}, 'collection': {'href': '/api/v1/orders', 'method': 'GET'}, 'delete': {'href': '/api/v1/orders/101', 'method': 'DELETE'}, 'pay': {'href': '/api/v1/orders/101/pay', 'method': 'POST'}, 'self': {'href': '/api/v1/orders/101', 'method': 'GET'}, 'update': {'href': '/api/v1/orders/101', 'method': 'PUT'}}, 'id': 101, 'item': 'Book', 'quantity': 3, 'state': 'NEW'})
+[HTTP] POST /api/v1/orders/101/pay -> 200
+127.0.0.1 - - [31/Dec/2026 14:19:05] "POST /api/v1/orders/101/pay HTTP/1.1" 200 -
+POST /api/v1/orders/101/pay (200, {'_links': {'collection': {'href': '/api/v1/orders', 'method': 'GET'}, 'self': {'href': '/api/v1/orders/101', 'method': 'GET'}, 'ship': {'href': '/api/v1/orders/101/ship', 'method': 'POST'}}, 'id': 101, 'item': 'Book', 'quantity': 3, 'state': 'PAID'})
+[HTTP] DELETE /api/v1/orders/101 -> 409
+127.0.0.1 - - [31/Dec/2026 14:19:05] "DELETE /api/v1/orders/101 HTTP/1.1" 409 -
+DELETE /api/v1/orders/101 (409, {'error': 'Only NEW orders can be changed or deleted'})
+[HTTP] POST /api/v1/orders/101/ship -> 200
+127.0.0.1 - - [31/Dec/2026 14:19:05] "POST /api/v1/orders/101/ship HTTP/1.1" 200 -
+POST /api/v1/orders/101/ship (200, {'_links': {'collection': {'href': '/api/v1/orders', 'method': 'GET'}, 'self': {'href': '/api/v1/orders/101', 'method': 'GET'}}, 'id': 101, 'item': 'Book', 'quantity': 3, 'state': 'SHIPPED'})
+[HTTP] POST /api/v1/orders -> 201
+127.0.0.1 - - [31/Dec/2026 14:19:05] "POST /api/v1/orders HTTP/1.1" 201 -
+POST /api/v1/orders (201, {'_links': {'cancel': {'href': '/api/v1/orders/102/cancel', 'method': 'POST'}, 'collection': {'href': '/api/v1/orders', 'method': 'GET'}, 'delete': {'href': '/api/v1/orders/102', 'method': 'DELETE'}, 'pay': {'href': '/api/v1/orders/102/pay', 'method': 'POST'}, 'self': {'href': '/api/v1/orders/102', 'method': 'GET'}, 'update': {'href': '/api/v1/orders/102', 'method': 'PUT'}}, 'id': 102, 'item': 'Pen', 'quantity': 1, 'state': 'NEW'})
+[HTTP] POST /api/v1/orders/102/cancel -> 200
+127.0.0.1 - - [31/Dec/2026 14:19:05] "POST /api/v1/orders/102/cancel HTTP/1.1" 200 -
+POST /api/v1/orders/102/cancel (200, {'_links': {'collection': {'href': '/api/v1/orders', 'method': 'GET'}, 'self': {'href': '/api/v1/orders/102', 'method': 'GET'}}, 'id': 102, 'item': 'Pen', 'quantity': 1, 'state': 'CANCELLED'})
+[HTTP] POST /api/v1/orders -> 201
+127.0.0.1 - - [31/Dec/2026 14:19:05] "POST /api/v1/orders HTTP/1.1" 201 -
+POST /api/v1/orders (201, {'_links': {'cancel': {'href': '/api/v1/orders/103/cancel', 'method': 'POST'}, 'collection': {'href': '/api/v1/orders', 'method': 'GET'}, 'delete': {'href': '/api/v1/orders/103', 'method': 'DELETE'}, 'pay': {'href': '/api/v1/orders/103/pay', 'method': 'POST'}, 'self': {'href': '/api/v1/orders/103', 'method': 'GET'}, 'update': {'href': '/api/v1/orders/103', 'method': 'PUT'}}, 'id': 103, 'item': 'Pen', 'quantity': 2, 'state': 'NEW'})
+[HTTP] DELETE /api/v1/orders/103 -> 204
+127.0.0.1 - - [31/Dec/2026 14:19:05] "DELETE /api/v1/orders/103 HTTP/1.1" 204 -
+DELETE /api/v1/orders/103 (204, {})
+[HTTP] GET /api/v1/orders/103 -> 404
+127.0.0.1 - - [31/Dec/2026 14:19:05] "GET /api/v1/orders/103 HTTP/1.1" 404 -
+GET /api/v1/orders/103 (404, {'error': 'Order not found'})
